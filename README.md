@@ -10,6 +10,15 @@ haga falta escalar, se cambia a la API sin reescribir la app.
 
 ---
 
+> ⚠️ **Advertencia (vibecoding).** Este proyecto fue desarrollado mayormente mediante
+> *vibecoding* (programación asistida por IA). Se publica **tal cual**, con fines de
+> referencia y aprendizaje, **sin garantías** de ningún tipo. No ha pasado una
+> auditoría de seguridad formal: **revísalo y pruébalo antes de usarlo en producción**.
+> Trata datos personales (CVs), así que valida el cumplimiento normativo que te aplique
+> (en Chile, Ley 19.628 / 21.719) antes de desplegarlo.
+
+---
+
 ## Requisitos
 
 - **Node.js 20+** (probado con 24)
