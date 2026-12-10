@@ -92,7 +92,9 @@ C:\nssm\nssm.exe start Reclutador
   con suscripción es plano (no factura por token). El % de límite 5h/semanal **no** lo
   expone el CLI a terceros — solo se muestra "consumo propio".
 - **Nunca commitear** `.env` ni `storage/` (CVs = datos personales; Ley 19.628/21.719).
-- Repo privado: `https://github.com/rcontrerash/Reclutador`.
+- Repo **público**: `https://github.com/rcontrerash/Reclutador`. Sin claves ni datos
+  corporativos: credenciales, correos y descriptores son solo ejemplos. Antes de
+  commitear, verifica que no entren datos reales (correos, IPs internas, CVs).
 - Al agregar un proveedor de IA por API, solo se añade un `case` en `src/lib/ia/index.ts`.
 
 ## Pendiente / roadmap
