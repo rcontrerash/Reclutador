@@ -1,0 +1,31 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.js
+
+# next
+/.next/
+/out/
+next-env.d.ts
+
+# producción
+/build
+
+# entorno
+.env
+.env*.local
+
+# base de datos / prisma
+/prisma/*.db
+/prisma/*.db-journal
+
+# almacenamiento de CV subidos (datos personales — nunca al repo)
+/storage/
+
+# logs / os
+*.log
+.DS_Store
+Thumbs.db
+
+# paquetes de despliegue (artefactos, no van al repo)
+*.tar.gz

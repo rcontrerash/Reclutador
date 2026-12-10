@@ -1,0 +1,40 @@
+{
+  "name": "reclutador-tecnico",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asistente de Reclutamiento Técnico basado en evidencia — motor IA vía CLI (Claude Code / Codex), intercambiable por API.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "lint": "next lint",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "seed:descriptores": "tsx scripts/seed-descriptores.ts",
+    "crear-admin": "node --env-file=.env scripts/crear-admin.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6",
+    "mammoth": "^1.9.0",
+    "next": "^15.1.4",
+    "nodemailer": "^6.9.16",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "unpdf": "^1.8.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pdf-parse": "^1.1.4",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

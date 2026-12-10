@@ -1,0 +1,134 @@
+// Modelo de datos — Asistente de Reclutamiento Técnico (MVP)
+// Motor IA vía CLI (Claude Code / Codex), intercambiable por API.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Usuarios de la plataforma ────────────────────────────────
+model Usuario {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  nombre    String
+  hashClave String
+  rol       Rol      @default(RECLUTADOR)
+  activo    Boolean  @default(true)
+  creadoEn  DateTime @default(now())
+
+  vacantes            Vacante[]
+  candidatosSubidos   Candidato[] @relation("subidoPor")
+  candidatosEnviados  Candidato[] @relation("enviadoPor")
+  candidatosRevisando Candidato[] @relation("revisor")
+}
+
+enum Rol {
+  ADMIN
+  RECLUTADOR
+  JEFATURA
+}
+
+// ── Vacante = un cargo abierto con su perfil de requisitos ────
+model Vacante {
+  id            String        @id @default(cuid())
+  cargo         String
+  area          String? // ENERGÍA, INDUSTRIAL, ADMINISTRACIÓN, etc.
+  disciplina    String?
+  seniority     String? // Junior | Semi Senior | Senior | ...
+  experienciaMin Int?         @default(0)
+  // Requisitos: uno por línea de texto (simple y editable en el MVP).
+  excluyentes   String        @default("") // obligatorios
+  deseables     String        @default("") // suman, no obligan
+  software      String        @default("")
+  industrias    String        @default("")
+  proyecto      String?
+  modalidad     String?
+  descriptorRef String? // ruta al .md de origen, si vino de un descriptor
+  estado        EstadoVacante @default(ABIERTA)
+  creadoEn      DateTime      @default(now())
+
+  creadoPor   Usuario?    @relation(fields: [creadoPorId], references: [id], onDelete: SetNull)
+  creadoPorId String?
+  candidatos  Candidato[]
+}
+
+enum EstadoVacante {
+  ABIERTA
+  PAUSADA
+  CERRADA
+}
+
+// ── Candidato = un CV cargado contra una vacante ─────────────
+model Candidato {
+  id            String   @id @default(cuid())
+  nombre        String   @default("(sin nombre)")
+  archivoCvRef  String? // ruta en STORAGE_DIR
+  archivoNombre String?
+  textoExtraido String   @default("") @db.Text
+  creadoEn      DateTime @default(now())
+
+  subidoPor   Usuario? @relation("subidoPor", fields: [subidoPorId], references: [id], onDelete: SetNull)
+  subidoPorId String?
+
+  // Flujo de revisión: RR.HH. analiza → envía a jefatura → aprobado/rechazado
+  estadoRevision     EstadoRevision @default(EN_ANALISIS)
+  enviadoPor         Usuario?       @relation("enviadoPor", fields: [enviadoPorId], references: [id], onDelete: SetNull)
+  enviadoPorId       String?
+  enviadoEn          DateTime?
+  revisor            Usuario?       @relation("revisor", fields: [revisorId], references: [id], onDelete: SetNull)
+  revisorId          String?
+  comentarioRevision String?        @db.Text
+  revisadoEn         DateTime?
+
+  // Resultado final del proceso
+  contratacion Contratacion @default(PENDIENTE)
+  contratadoEn DateTime?
+
+  vacante   Vacante    @relation(fields: [vacanteId], references: [id], onDelete: Cascade)
+  vacanteId String
+  analisis  Analisis[]
+}
+
+enum EstadoRevision {
+  EN_ANALISIS
+  EN_REVISION
+  APROBADO
+  RECHAZADO
+}
+
+enum Contratacion {
+  PENDIENTE
+  CONTRATADO
+  NO_CONTRATADO
+}
+
+// ── Analisis = una corrida de la IA sobre un candidato ───────
+model Analisis {
+  id            String         @id @default(cuid())
+  estado        EstadoAnalisis @default(EN_COLA)
+  proveedorIa   String? // claude-cli | codex-cli | ...
+  modelo        String?
+  resultadoJson Json? // salida estructurada validada (schema Informe)
+  error         String?        @db.Text
+  promptHash    String?
+  tokensIn      Int?
+  tokensOut     Int?
+  costoEstimado Float? // USD estimado (para métricas de uso)
+  encoladoEn    DateTime       @default(now())
+  iniciadoEn    DateTime?
+  finalizadoEn  DateTime?
+
+  candidato   Candidato @relation(fields: [candidatoId], references: [id], onDelete: Cascade)
+  candidatoId String
+}
+
+enum EstadoAnalisis {
+  EN_COLA
+  ANALIZANDO
+  LISTO
+  ERROR
+}
