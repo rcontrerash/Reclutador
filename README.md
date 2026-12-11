@@ -19,6 +19,35 @@ haga falta escalar, se cambia a la API sin reescribir la app.
 
 ---
 
+## Capturas
+
+> Las capturas son de referencia; nombres y correos de candidatos/usuarios están
+> ocultos y los datos son de demostración.
+
+**Vacantes y perfil del cargo**
+
+| Lista de cargos | Detalle de vacante |
+|---|---|
+| ![Vacantes](capturas/01-vacantes.png) | ![Detalle de vacante](capturas/02-vacante-detalle.png) |
+
+**Informe del candidato (evidencia, no decisión)**
+
+| Resumen y % de cumplimiento | Evidencia por requisito |
+|---|---|
+| ![Informe · resumen](capturas/03-informe-resumen.png) | ![Informe · evidencia](capturas/04-informe-evidencia.png) |
+
+| Fortalezas, brechas y vacíos | Preguntas de validación |
+|---|---|
+| ![Informe · brechas](capturas/05-informe-brechas-vacios.png) | ![Informe · preguntas](capturas/06-informe-preguntas.png) |
+
+**Gestión**
+
+| Historial | Cuenta de IA | Usuarios |
+|---|---|---|
+| ![Historial](capturas/07-historial.png) | ![Cuenta de IA](capturas/08-cuenta-ia.png) | ![Usuarios](capturas/09-usuarios.png) |
+
+---
+
 ## Requisitos
 
 - **Node.js 20+** (probado con 24)
