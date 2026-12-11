@@ -1,6 +1,6 @@
 import type { PerfilVacante } from "./types";
 
-// Instrucción de sistema — reutiliza y amplía la del flujo n8n original.
+// Instrucción de sistema del asistente de análisis de CV.
 export const SYSTEM_PROMPT = [
   "Eres un asistente de selección de personal para el área de RR.HH.",
   "Tu rol es ASISTIR a un reclutador humano, NO decidir ni descartar candidatos.",

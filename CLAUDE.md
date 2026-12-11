@@ -66,20 +66,21 @@ RR.HH. crea vacante → carga CV (hasta 10 a la vez) → se analiza → revisa e
 comentario (correo de vuelta) → RR.HH. marca **resultado de contratación**. Todo queda
 en `/historial` (exportable a CSV).
 
-## Despliegue (servidor interno Windows — MANUAL, no Git pull)
+## Despliegue (servidor interno Windows)
 
-La VM (`C:\app\reclutador`) se actualiza **manualmente** con paquetes `.tar.gz` (no se
-migró a git pull por decisión del usuario). Corre como **servicio NSSM "Reclutador"**
-bajo la cuenta del usuario que logueó `claude`. Receta:
+Pensado para correr en un servidor interno Windows. Una forma habitual es ejecutarlo
+como **servicio** (p. ej. con NSSM) bajo una cuenta que tenga la sesión de `claude`
+iniciada. Al actualizar, **detén el servicio antes** de `prisma generate` / `npm run
+build` (si no, EPERM por archivos bloqueados). Receta genérica:
 
 ```powershell
-cd C:\app\reclutador
-C:\nssm\nssm.exe stop Reclutador     # SIEMPRE detener antes de generate/build (bloqueos de archivo)
-tar -xzf <paquete>.tar.gz
+cd <carpeta-del-servicio>
+<nssm> stop <NombreServicio>         # SIEMPRE detener antes de generate/build (bloqueos de archivo)
+# actualiza el código (git pull, o descomprime tu paquete)
 npm install                          # solo si cambiaron dependencias
 npx prisma generate && npx prisma db push   # solo si cambió el esquema
 npm run build
-C:\nssm\nssm.exe start Reclutador
+<nssm> start <NombreServicio>
 ```
 
 ## Convenciones y gotchas

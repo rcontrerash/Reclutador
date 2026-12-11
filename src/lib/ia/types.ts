@@ -2,8 +2,7 @@ import { z } from "zod";
 
 // ─────────────────────────────────────────────────────────────
 // Esquema del INFORME DE EVIDENCIA que la IA debe devolver.
-// Basado en el esquema ya validado del flujo n8n original,
-// ampliado con "vacios_informacion" y "preguntas_validacion".
+// Incluye "vacios_informacion" y "preguntas_validacion".
 //
 // Principio rector: describe la EVIDENCIA, nunca decide por el
 // reclutador. Todos los estados califican la información, no a la

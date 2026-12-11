@@ -110,7 +110,7 @@ Piezas clave:
 | Archivo | Rol |
 |---|---|
 | `src/lib/ia/types.ts` | Esquema del informe (Zod) + contrato `ProveedorIA` |
-| `src/lib/ia/prompt.ts` | Prompt de sistema y usuario (reusa el del flujo n8n) |
+| `src/lib/ia/prompt.ts` | Prompt de sistema y usuario |
 | `src/lib/ia/claudeCliProvider.ts` | Invoca Claude Code por stdin, parsea JSON |
 | `src/lib/ia/codexCliProvider.ts` | Invoca Codex CLI (alternativa) |
 | `src/lib/ia/index.ts` | Fábrica agnóstica (elige por `IA_PROVIDER`) |
